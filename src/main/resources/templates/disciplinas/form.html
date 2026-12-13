@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabecalho('Cadastro de disciplina')}"></head>
+<body>
+    <header th:replace="~{fragmentos :: topo('disciplinas')}"></header>
+    <main>
+        <h1 th:text="${form.id == 0} ? 'Cadastro de disciplina' : 'Editar disciplina'">Cadastro de disciplina</h1>
+        <div th:replace="~{fragmentos :: mensagens}"></div>
+        <form class="cartao" method="post" th:object="${form}" th:action="${form.id == 0} ? @{/disciplinas} : @{/disciplinas/{id}(id=${form.id})}" data-validar novalidate>
+            <div class="campo">
+                <label for="nome">Nome da disciplina</label>
+                <input type="text" th:field="*{nome}" maxlength="100" data-regras="obrigatorio">
+                <div class="erro-campo"></div>
+            </div>
+            <div class="linha">
+                <div class="campo">
+                    <label for="idProfessor">Professor</label>
+                    <select th:field="*{idProfessor}" data-regras="obrigatorio">
+                        <option value="">Selecione</option>
+                        <option th:each="p : ${professores}" th:value="${p.id}" th:text="${p.nome} + ' (' + ${p.especialidade} + ')'">Professor</option>
+                    </select>
+                    <div class="erro-campo"></div>
+                </div>
+                <div class="campo">
+                    <label for="cargaHoraria">Carga horária (horas)</label>
+                    <input type="text" th:field="*{cargaHoraria}" inputmode="numeric" data-digitos data-max-digitos="4" data-regras="obrigatorio inteiropositivo">
+                    <div class="erro-campo"></div>
+                </div>
+            </div>
+            <div class="rodape-form">
+                <button type="submit">Salvar</button>
+                <a class="botao secundario" th:href="@{/disciplinas}">Cancelar</a>
+            </div>
+        </form>
+    </main>
+    <th:block th:replace="~{fragmentos :: rodape}"></th:block>
+</body>
+</html>

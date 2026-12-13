@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabecalho('Notas')}"></head>
+<body>
+    <header th:replace="~{fragmentos :: topo('notas')}"></header>
+    <main>
+        <h1>Notas</h1>
+        <div th:replace="~{fragmentos :: mensagens}"></div>
+        <form class="cartao" method="get" th:action="@{/notas}">
+            <div class="barra-acoes" style="margin:0">
+                <div class="campo" style="margin:0;flex:1;max-width:360px">
+                    <label for="idAluno">Aluno</label>
+                    <select id="idAluno" name="idAluno">
+                        <option value="">Selecione</option>
+                        <option th:each="a : ${alunos}" th:value="${a.id}" th:text="${a.nome} + ' (' + ${a.turma.nome} + ')'" th:selected="${aluno != null and aluno.id == a.id}">Aluno</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="submit">Consultar</button>
+                    <a class="botao secundario" th:href="@{/notas/nova(idAluno=${aluno != null} ? ${aluno.id} : null)}">Lançar nota</a>
+                </div>
+            </div>
+        </form>
+        <section class="cartao" th:if="${aluno != null}">
+            <h2>Notas de <span th:text="${aluno.nome}">Aluno</span></h2>
+            <table data-ordenavel>
+                <thead><tr><th data-ordenar>Disciplina</th><th class="num" data-ordenar>Bimestre</th><th class="num" data-ordenar>Nota</th><th></th></tr></thead>
+                <tbody>
+                    <tr data-linha th:each="n : ${resumo.notas}">
+                        <td th:text="${n.disciplina.nome}">Disciplina</td>
+                        <td class="num" th:text="${n.bimestre}">1</td>
+                        <td class="num" th:text="${#numbers.formatDecimal(n.valor, 1, 'NONE', 1, 'COMMA')}">0,0</td>
+                        <td class="acoes">
+                            <form method="post" th:action="@{/notas/{id}/excluir(id=${n.id},idAluno=${aluno.id})}" style="display:inline">
+                                <button type="button" class="pequeno perigo" th:attr="data-confirmar='Excluir esta nota de ' + ${n.disciplina.nome} + ', bimestre ' + ${n.bimestre} + '?'">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${resumo.notas.isEmpty()}"><td colspan="4" class="vazio">Nenhuma nota lançada para este aluno.</td></tr>
+                </tbody>
+            </table>
+            <p th:if="${!resumo.notas.isEmpty()}"><strong>Média geral:</strong>
+                <span id="media" th:text="${#numbers.formatDecimal(resumo.media, 1, 'NONE', 1, 'COMMA')}">0,0</span>
+                <span class="etiqueta" th:classappend="${#strings.toLowerCase(resumo.situacao.name())}" th:text="${resumo.situacao.rotulo()}">Situação</span></p>
+        </section>
+    </main>
+    <th:block th:replace="~{fragmentos :: rodape}"></th:block>
+</body>
+</html>

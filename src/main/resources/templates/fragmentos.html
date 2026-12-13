@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="cabecalho(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' | EduManager'">EduManager</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+    <header class="topo" th:fragment="topo(ativo)">
+        <span class="marca">EduManager</span>
+        <nav class="menu">
+            <a th:href="@{/}" th:classappend="${ativo == 'painel'} ? 'ativo'">Painel</a>
+            <a th:href="@{/alunos}" th:classappend="${ativo == 'alunos'} ? 'ativo'">Alunos</a>
+            <a th:href="@{/professores}" th:classappend="${ativo == 'professores'} ? 'ativo'">Professores</a>
+            <a th:href="@{/disciplinas}" th:classappend="${ativo == 'disciplinas'} ? 'ativo'">Disciplinas</a>
+            <a th:href="@{/notas}" th:classappend="${ativo == 'notas'} ? 'ativo'">Notas</a>
+        </nav>
+    </header>
+    <div th:fragment="mensagens">
+        <div class="aviso ok" th:if="${sucesso != null}" th:text="${sucesso}" data-some></div>
+        <div class="aviso erro" th:if="${erro != null}" th:text="${erro}"></div>
+        <div class="aviso erro" th:if="${erros != null and !erros.isEmpty()}">
+            Corrija os itens abaixo:
+            <ul>
+                <li th:each="e : ${erros}" th:text="${e}"></li>
+            </ul>
+        </div>
+    </div>
+    <th:block th:fragment="rodape">
+        <footer class="rodape">EduManager - Projeto Integrador SENAC</footer>
+        <script th:src="@{/js/validacoes.js}"></script>
+        <script th:src="@{/js/mascaras.js}"></script>
+        <script th:src="@{/js/tabelas.js}"></script>
+    </th:block>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabecalho('Erro')}"></head>
+<body>
+    <header th:replace="~{fragmentos :: topo('')}"></header>
+    <main>
+        <h1>Algo deu errado</h1>
+        <div class="aviso erro" th:text="${mensagem}">Mensagem</div>
+        <a class="botao" th:href="@{/}">Voltar ao painel</a>
+    </main>
+    <th:block th:replace="~{fragmentos :: rodape}"></th:block>
+</body>
+</html>

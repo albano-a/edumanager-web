@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabecalho('Professores')}"></head>
+<body>
+    <header th:replace="~{fragmentos :: topo('professores')}"></header>
+    <main>
+        <h1>Professores</h1>
+        <div th:replace="~{fragmentos :: mensagens}"></div>
+        <div class="barra-acoes">
+            <input type="search" placeholder="Buscar por nome ou especialidade" data-filtro="#tab-prof" aria-label="Buscar professores">
+            <a class="botao" th:href="@{/professores/novo}">Novo professor</a>
+        </div>
+        <table id="tab-prof" data-ordenavel>
+            <thead><tr><th data-ordenar>Nome</th><th data-ordenar>Especialidade</th><th>Telefone</th><th data-ordenar>Admissão</th><th></th></tr></thead>
+            <tbody>
+                <tr data-linha th:each="p : ${professores}">
+                    <td th:text="${p.nome}">Nome</td>
+                    <td th:text="${p.especialidade}">Matemática</td>
+                    <td th:text="${p.telefone != null} ? ${p.telefone} : '-'">-</td>
+                    <td th:text="${p.dataAdmissao != null} ? ${#temporals.format(p.dataAdmissao, 'dd/MM/yyyy')} : '-'">-</td>
+                    <td class="acoes">
+                        <form method="post" th:action="@{/professores/{id}/excluir(id=${p.id})}" style="display:inline">
+                            <a class="botao pequeno secundario" th:href="@{/professores/{id}/editar(id=${p.id})}">Editar</a>
+                            <button type="button" class="pequeno perigo" th:attr="data-confirmar='Excluir o professor ' + ${p.nome} + '? As disciplinas dele também serão removidas.'">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr class="sem-resultado" th:style="${professores.isEmpty()} ? '' : 'display:none'"><td colspan="5" class="vazio">Nenhum professor encontrado.</td></tr>
+            </tbody>
+        </table>
+    </main>
+    <th:block th:replace="~{fragmentos :: rodape}"></th:block>
+</body>
+</html>

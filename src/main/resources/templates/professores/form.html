@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabecalho('Cadastro de professor')}"></head>
+<body>
+    <header th:replace="~{fragmentos :: topo('professores')}"></header>
+    <main>
+        <h1 th:text="${form.id == 0} ? 'Cadastro de professor' : 'Editar professor'">Cadastro de professor</h1>
+        <div th:replace="~{fragmentos :: mensagens}"></div>
+        <form class="cartao" method="post" th:object="${form}" th:action="${form.id == 0} ? @{/professores} : @{/professores/{id}(id=${form.id})}" data-validar novalidate>
+            <div class="linha">
+                <div class="campo">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" th:field="*{nome}" maxlength="100" data-regras="obrigatorio minimo:3">
+                    <div class="erro-campo"></div>
+                </div>
+                <div class="campo">
+                    <label for="especialidade">Especialidade</label>
+                    <input type="text" th:field="*{especialidade}" maxlength="100" data-regras="obrigatorio">
+                    <div class="erro-campo"></div>
+                </div>
+            </div>
+            <div class="linha">
+                <div class="campo">
+                    <label for="telefone">Telefone</label>
+                    <input type="text" th:field="*{telefone}" inputmode="numeric" data-digitos data-max-digitos="11" data-regras="telefone">
+                    <div class="dica">DDD mais número, 10 ou 11 dígitos. Opcional.</div>
+                    <div class="erro-campo"></div>
+                </div>
+                <div class="campo">
+                    <label for="dataAdmissao">Data de admissão</label>
+                    <input type="date" th:field="*{dataAdmissao}" data-regras="ano1900 passado">
+                    <div class="erro-campo"></div>
+                </div>
+            </div>
+            <div class="rodape-form">
+                <button type="submit">Salvar</button>
+                <a class="botao secundario" th:href="@{/professores}">Cancelar</a>
+            </div>
+        </form>
+    </main>
+    <th:block th:replace="~{fragmentos :: rodape}"></th:block>
+</body>
+</html>

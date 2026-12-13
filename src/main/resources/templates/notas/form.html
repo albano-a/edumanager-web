@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabecalho('Lançar nota')}"></head>
+<body>
+    <header th:replace="~{fragmentos :: topo('notas')}"></header>
+    <main>
+        <h1>Lançar nota</h1>
+        <div th:replace="~{fragmentos :: mensagens}"></div>
+        <form class="cartao" method="post" th:object="${form}" th:action="@{/notas}" data-validar novalidate>
+            <div class="linha">
+                <div class="campo">
+                    <label for="idAluno">Aluno</label>
+                    <select th:field="*{idAluno}" data-regras="obrigatorio">
+                        <option value="">Selecione</option>
+                        <option th:each="a : ${alunos}" th:value="${a.id}" th:text="${a.nome} + ' (' + ${a.turma.nome} + ')'">Aluno</option>
+                    </select>
+                    <div class="erro-campo"></div>
+                </div>
+                <div class="campo">
+                    <label for="idDisciplina">Disciplina</label>
+                    <select th:field="*{idDisciplina}" data-regras="obrigatorio">
+                        <option value="">Selecione</option>
+                        <option th:each="d : ${disciplinas}" th:value="${d.id}" th:text="${d.nome}">Disciplina</option>
+                    </select>
+                    <div class="erro-campo"></div>
+                </div>
+            </div>
+            <div class="linha">
+                <div class="campo">
+                    <label for="bimestre">Bimestre</label>
+                    <select th:field="*{bimestre}" data-regras="obrigatorio">
+                        <option value="">Selecione</option>
+                        <option value="1">1º bimestre</option>
+                        <option value="2">2º bimestre</option>
+                        <option value="3">3º bimestre</option>
+                        <option value="4">4º bimestre</option>
+                    </select>
+                    <div class="erro-campo"></div>
+                </div>
+                <div class="campo">
+                    <label for="valor">Nota</label>
+                    <input type="text" th:field="*{valor}" inputmode="decimal" data-decimal data-regras="obrigatorio nota">
+                    <div class="dica">De 0 a 10. Use ponto ou vírgula.</div>
+                    <div class="erro-campo"></div>
+                </div>
+            </div>
+            <div class="rodape-form">
+                <button type="submit">Lançar</button>
+                <a class="botao secundario" th:href="@{/notas}">Cancelar</a>
+            </div>
+        </form>
+    </main>
+    <th:block th:replace="~{fragmentos :: rodape}"></th:block>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabecalho('Cadastro de aluno')}"></head>
+<body>
+    <header th:replace="~{fragmentos :: topo('alunos')}"></header>
+    <main>
+        <h1 th:text="${form.id == 0} ? 'Cadastro de aluno' : 'Editar aluno'">Cadastro de aluno</h1>
+        <div th:replace="~{fragmentos :: mensagens}"></div>
+        <form class="cartao" method="post" th:object="${form}" th:action="${form.id == 0} ? @{/alunos} : @{/alunos/{id}(id=${form.id})}" data-validar novalidate>
+            <div class="campo">
+                <label for="nome">Nome completo</label>
+                <input type="text" th:field="*{nome}" maxlength="150" data-regras="obrigatorio minimo:3">
+                <div class="erro-campo"></div>
+            </div>
+            <div class="linha">
+                <div class="campo">
+                    <label for="dataNascimento">Data de nascimento</label>
+                    <input type="date" th:field="*{dataNascimento}" data-regras="obrigatorio ano1900 passado">
+                    <div class="erro-campo"></div>
+                </div>
+                <div class="campo">
+                    <label for="idTurma">Turma</label>
+                    <select th:field="*{idTurma}" data-regras="obrigatorio">
+                        <option value="">Selecione</option>
+                        <option th:each="t : ${turmas}" th:value="${t.id}" th:text="${t.nome} + ' (' + ${t.anoLetivo} + ')'">1A (2025)</option>
+                    </select>
+                    <div class="erro-campo"></div>
+                </div>
+            </div>
+            <div class="linha">
+                <div class="campo">
+                    <label for="cpf">CPF</label>
+                    <input type="text" th:field="*{cpf}" inputmode="numeric" data-digitos data-max-digitos="11" data-regras="cpf">
+                    <div class="dica">Somente números, 11 dígitos. Opcional.</div>
+                    <div class="erro-campo"></div>
+                </div>
+                <div class="campo">
+                    <label for="telefone">Telefone</label>
+                    <input type="text" th:field="*{telefone}" inputmode="numeric" data-digitos data-max-digitos="11" data-regras="telefone">
+                    <div class="dica">DDD mais número, 10 ou 11 dígitos. Opcional.</div>
+                    <div class="erro-campo"></div>
+                </div>
+            </div>
+            <div class="rodape-form">
+                <button type="submit">Salvar</button>
+                <a class="botao secundario" th:href="@{/alunos}">Cancelar</a>
+            </div>
+        </form>
+    </main>
+    <th:block th:replace="~{fragmentos :: rodape}"></th:block>
+</body>
+</html>

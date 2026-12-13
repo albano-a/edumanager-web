@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabecalho('Painel')}"></head>
+<body>
+    <header th:replace="~{fragmentos :: topo('painel')}"></header>
+    <main>
+        <h1>Painel</h1>
+        <div class="grade-totais">
+            <div class="total"><span class="valor" id="tot-alunos" th:text="${totais.alunos}">0</span><span class="rotulo">Alunos cadastrados</span></div>
+            <div class="total"><span class="valor" id="tot-professores" th:text="${totais.professores}">0</span><span class="rotulo">Professores cadastrados</span></div>
+            <div class="total"><span class="valor" id="tot-disciplinas" th:text="${totais.disciplinas}">0</span><span class="rotulo">Disciplinas ativas</span></div>
+            <div class="total"><span class="valor" id="tot-turmas" th:text="${totais.turmas}">0</span><span class="rotulo">Turmas ativas</span></div>
+        </div>
+        <section class="cartao">
+            <h2>Últimos alunos matriculados</h2>
+            <table>
+                <thead><tr><th>Nome</th><th>Turma</th><th>Nascimento</th></tr></thead>
+                <tbody>
+                    <tr th:each="a : ${ultimos}">
+                        <td th:text="${a.nome}">Nome</td>
+                        <td th:text="${a.turma.nome}">1A</td>
+                        <td th:text="${#temporals.format(a.dataNascimento, 'dd/MM/yyyy')}">01/01/2008</td>
+                    </tr>
+                    <tr th:if="${ultimos.isEmpty()}"><td colspan="3" class="vazio">Nenhum aluno cadastrado.</td></tr>
+                </tbody>
+            </table>
+        </section>
+        <section class="cartao">
+            <h2>Desempenho por aluno</h2>
+            <table data-ordenavel>
+                <thead><tr><th data-ordenar>Aluno</th><th class="num" data-ordenar>Média</th><th>Situação</th></tr></thead>
+                <tbody>
+                    <tr data-linha th:each="l : ${desempenho}">
+                        <td th:text="${l.nomeAluno}">Aluno</td>
+                        <td class="num" th:text="${#numbers.formatDecimal(l.media, 1, 'NONE', 1, 'COMMA')}">0,0</td>
+                        <td><span class="etiqueta" th:classappend="${#strings.toLowerCase(l.situacao.name())}" th:text="${l.situacao.rotulo()}">Situação</span></td>
+                    </tr>
+                    <tr th:if="${desempenho.isEmpty()}"><td colspan="3" class="vazio">Sem dados.</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <th:block th:replace="~{fragmentos :: rodape}"></th:block>
+</body>
+</html>

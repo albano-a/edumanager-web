@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabecalho('Alunos')}"></head>
+<body>
+    <header th:replace="~{fragmentos :: topo('alunos')}"></header>
+    <main>
+        <h1>Alunos</h1>
+        <div th:replace="~{fragmentos :: mensagens}"></div>
+        <div class="barra-acoes">
+            <input type="search" placeholder="Buscar por nome ou turma" data-filtro="#tab-alunos" aria-label="Buscar alunos">
+            <a class="botao" th:href="@{/alunos/novo}">Novo aluno</a>
+        </div>
+        <table id="tab-alunos" data-ordenavel>
+            <thead><tr><th data-ordenar>Nome</th><th data-ordenar>Turma</th><th data-ordenar>Nascimento</th><th>Telefone</th><th></th></tr></thead>
+            <tbody>
+                <tr data-linha th:each="a : ${alunos}">
+                    <td th:text="${a.nome}">Nome</td>
+                    <td th:text="${a.turma.nome}">1A</td>
+                    <td th:text="${#temporals.format(a.dataNascimento, 'dd/MM/yyyy')}">01/01/2008</td>
+                    <td th:text="${a.telefone != null} ? ${a.telefone} : '-'">-</td>
+                    <td class="acoes">
+                        <form method="post" th:action="@{/alunos/{id}/excluir(id=${a.id})}" style="display:inline">
+                            <a class="botao pequeno secundario" th:href="@{/alunos/{id}/editar(id=${a.id})}">Editar</a>
+                            <button type="button" class="pequeno perigo" th:attr="data-confirmar='Excluir o aluno ' + ${a.nome} + '? As notas dele também serão removidas.'">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr class="sem-resultado" th:style="${alunos.isEmpty()} ? '' : 'display:none'"><td colspan="5" class="vazio">Nenhum aluno encontrado.</td></tr>
+            </tbody>
+        </table>
+    </main>
+    <th:block th:replace="~{fragmentos :: rodape}"></th:block>
+</body>
+</html>
